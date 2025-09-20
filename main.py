@@ -1,3 +1,4 @@
+import sys
 import pygame
 from constants import *
 from player import Player
@@ -27,10 +28,14 @@ def main():
 
 		dt = clock.tick(60) / 1000
 
-		for sprite in updatable:
-			sprite.update(dt)
+		updatable.update(dt)
+		for asteroid in asteroids:
+			if asteroid.collisions_with(player):
+				print("Game over!")
+				sys.exit()
 
 		screen.fill("black")
+
 		for sprite in drawable:
 			sprite.draw(screen)
 		pygame.display.flip()
